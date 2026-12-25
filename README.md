@@ -9,6 +9,8 @@ Ansible and Terraform automation for deploying
 [`shard-proxy`](https://github.com/lightwebinc/shard-proxy)
 nodes, the stateless ingress tier of the BSV multicast pipeline.
 
+![An operator runs ingress-infra to deploy shard-proxy ingress nodes between BSV senders and the multicast fabric](docs/figures/ingress-tier.svg)
+
 ```text
 BSV senders ──UDP/TCP──▶  shard-proxy  ──multicast──▶  FF05::B:<shard>:9001
                           (this repo deploys)                   (subscriber fabric)
