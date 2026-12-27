@@ -16,7 +16,7 @@ BSV senders ──UDP/TCP──▶  shard-proxy  ──multicast──▶  FF05:
                           (this repo deploys)                   (subscriber fabric)
 ```
 
-(ASM group form shown; SSM deployments use `FF35`/`FF3E`. This repo defaults to `ssm`; set `source_mode: asm` for a fabric without PIM-SSM.)
+(Site-scope group shown; the address is the same in ASM and SSM mode from shard-proxy v1.45.0, and earlier releases put SSM groups on `FF35`/`FF3E`. This repo defaults to `ssm`; set `source_mode: asm` for a fabric without PIM-SSM.)
 
 ## Platforms
 

@@ -27,7 +27,7 @@ and individually replaceable.
               │ingress │       │ingress │       │ingress │   ← ingress-infra nodes
               │node A  │       │node B  │       │node C  │     (this repo)
               └─────┬──┘       └─────┬──┘       └─────┬──┘
-                    │  IPv6 UDP multicast  FF05::<shard>
+                    │  IPv6 UDP multicast  FF05::B:<shard>
                     └────────────────┼────────────────┘
                                      │  (GRE tunnel or ethernet)
                         ┌────────────▼────────────────────────────┐

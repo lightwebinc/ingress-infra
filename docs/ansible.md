@@ -112,7 +112,7 @@ egress interfaces, GRE, multicast routing, push-frame ingest and dedup backend i
 | `shard_bits` | `2` |  |
 | `mc_scope` | `site` | link \| site \| org \| global. On FreeBSD, link installs no route (hosts reserve ff02::/16) and sending relies on `IPV6_MULTICAST_IF`; the run warns. |
 | `mc_group_id` | `0x000B` |  |
-| `source_mode` | `ssm` | Multicast addressing model: ssm (default; FF3x::/32 per RFC 4607, requires PIM-SSM in the fabric) \| asm (lab fallback). bind_source is required and MUST be a unique IPv6 literal per replica when source_mode is ssm. |
+| `source_mode` | `ssm` | Multicast addressing model: ssm (default; requires PIM-SSM in the fabric with the FF0X::B block in the routers' SSM range, RFC 4604 section 2; a proxy older than v1.45.0 puts ssm groups on FF3X::B instead) \| asm (lab fallback). bind_source is required and MUST be a unique IPv6 literal per replica when source_mode is ssm. |
 | `bind_source` | `""` |  |
 | `stamp_source` | `true` | Authoritatively stamp the BRC HashKey from the observed packet source IP. Set false only behind a source-rewriting load balancer. |
 | `num_workers` | `0` |  |
@@ -156,7 +156,7 @@ working.
 | Variable | Default | Notes |
 |---|---|---|
 | `bridging_window` | `""` | BRIDGING_WINDOW: reserved for live-resharding bridging; parsed, not read |
-| `control_group_compat` | `""` | CONTROL_GROUP_COMPAT: asm-only \| both (binary default) \| derived; control-plane group prefix during the FF0x to FF3x move |
+| `control_group_compat` | `""` | CONTROL_GROUP_COMPAT: asm-only \| both (binary default) \| derived; control-plane group prefix, from proxy v1.45.0 all three yield the same `FF0X::B:FFFD` group |
 | `live_resharding` | `false` | LIVE_RESHARDING: opt-in BRC-139 dual emit to the successor layout while an announced Successor block holds quorum; nothing cuts over by itself (restart onto the successor's shard bits) |
 | `manifest_beacon_port` | `""` | MANIFEST_BEACON_PORT: UDP port for BRC-139 manifests (binary default 9001) |
 | `manifest_beacon_scope` | `""` | MANIFEST_BEACON_SCOPE: scope of the beacon-group join (binary default: `mc_scope`) |
