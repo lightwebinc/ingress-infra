@@ -289,7 +289,7 @@ classes). The plane's multicast band is `0x1000`–`0x1FFF` (extended by
 `beef_shard_bits`); deployments that enumerate multicast group ranges (mesh
 `mc_router`, PIM/MLD) must permit join/forward for that band in addition to
 the transaction shard groups (`0x0000`–`0x0FFF`) and control groups
-(`0xF800`+). A `FF3x::/12` SSM range or `ff3e::/16` prefix already covers it.
+(`0xF800`+). An `FF05::B:0/112` (site) or `FF0E::B:0/112` (global) range already covers it.
 
 ## Dedup backend connectivity
 
